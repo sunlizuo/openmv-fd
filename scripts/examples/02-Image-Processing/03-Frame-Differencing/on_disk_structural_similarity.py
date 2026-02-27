@@ -11,32 +11,31 @@
 # 8x8 blocks of pixels between two images to determine a similarity
 # score between two images.
 
-import csi
+import sensor
 import os
 import time
 
 # The image has likely changed if the sim.min() is lower than this.
 MIN_TRIGGER_THRESHOLD = -0.4
 
-csi0 = csi.CSI()
-csi0.reset()  # Reset and initialize the sensor.
-csi0.pixformat(csi.RGB565)  # or csi.RGB565
-csi0.framesize(csi.QVGA)  # or csi.QQVGA (or others)
-csi0.snapshot(time=2000)  # Let new settings take affect.
-csi0.auto_whitebal(False)  # Turn off white balance.
+sensor.reset()  # Initialize the camera sensor.
+sensor.set_pixformat(sensor.RGB565)  # or sensor.GRAYSCALE
+sensor.set_framesize(sensor.QVGA)  # or sensor.QQVGA (or others)
+sensor.skip_frames(time=2000)  # Let new settings take affect.
+sensor.set_auto_whitebal(False)  # Turn off white balance.
 clock = time.clock()  # Tracks FPS.
 
-if "temp" not in os.listdir():
+if not "temp" in os.listdir():
     os.mkdir("temp")  # Make a temp directory
 
 print("About to save background image...")
-csi0.snapshot(time=2000)  # Give the user time to get ready.
-csi0.snapshot().save("temp/bg.bmp")
+sensor.skip_frames(time=2000)  # Give the user time to get ready.
+sensor.snapshot().save("temp/bg.bmp")
 print("Saved background image!")
 
 while True:
     clock.tick()  # Track elapsed milliseconds between snapshots().
-    img = csi0.snapshot()  # Take a picture and return the image.
+    img = sensor.snapshot()  # Take a picture and return the image.
     sim = img.get_similarity("temp/bg.bmp")
     change = "- Change -" if sim.min() < MIN_TRIGGER_THRESHOLD else "- No Change -"
 

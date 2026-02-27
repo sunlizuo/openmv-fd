@@ -1019,7 +1019,7 @@ const mp_obj_module_t fir_module = {
 };
 
 void py_fir_init0() {
-    py_fir_deinit();
+    //py_fir_deinit();
 }
 
 #if ((OMV_FIR_MLX90621_ENABLE == 1) || (OMV_FIR_MLX90640_ENABLE == 1) || (OMV_FIR_MLX90641_ENABLE == 1))

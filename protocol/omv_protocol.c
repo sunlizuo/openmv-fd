@@ -501,7 +501,7 @@ int omv_protocol_task(void) {
                 break;
 
             case OMV_PROTOCOL_STATE_PAYLOAD:
-                // HEADER + CRC + PAYLOAD + CRC
+                ;// HEADER + CRC + PAYLOAD + CRC
                 size_t packet_size = OMV_PROTOCOL_PACKET_GET_SIZE(packet);
                 size_t payload_size = packet_size - OMV_PROTOCOL_HEADER_SIZE;
 

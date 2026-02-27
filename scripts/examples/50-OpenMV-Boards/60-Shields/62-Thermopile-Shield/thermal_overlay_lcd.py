@@ -7,7 +7,7 @@
 # This example shows off how to overlay a heatmap onto your OpenMV Cam's
 # live video output from the main camera.
 
-import csi
+import sensor
 import image
 import time
 import fir
@@ -18,11 +18,10 @@ drawing_hint = image.BICUBIC | image.CENTER | image.SCALE_ASPECT_KEEP
 
 ALT_OVERLAY = False  # Set to True to allocate a second ir image.
 
-csi0 = csi.CSI()
-csi0.reset()
-csi0.pixformat(csi.RGB565)
-csi0.framesize((128, 160))
-csi0.snapshot(time=2000)
+sensor.reset()
+sensor.set_pixformat(sensor.RGB565)
+sensor.set_framesize(sensor.QQVGA2)
+sensor.skip_frames(time=2000)
 
 # Initialize the thermal sensor
 fir.init()
@@ -31,7 +30,7 @@ fir.init()
 lcd = display.SPIDisplay()
 
 # Allocate another frame buffer for smoother video.
-extra_fb = image.Image(csi0.width(), csi0.height(), csi0.pixformat())
+extra_fb = sensor.alloc_extra_fb(sensor.width(), sensor.height(), sensor.RGB565)
 
 # FPS clock
 clock = time.clock()
@@ -40,7 +39,7 @@ while True:
     clock.tick()
 
     # Capture an image
-    img = csi0.snapshot()
+    img = sensor.snapshot()
 
     # Capture FIR data
     #   ta: Ambient temperature

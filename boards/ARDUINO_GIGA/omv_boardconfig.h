@@ -26,6 +26,13 @@
 #ifndef __OMV_BOARDCONFIG_H__
 #define __OMV_BOARDCONFIG_H__
 
+// FIR链接错误终极修复
+#define MICROPY_PY_FIR           (0)
+#define MP_REGISTER_MODULE       // 禁用模块注册宏
+
+// 重定义FIR为空
+#define py_fir_init0             mp_const_empty_tuple
+#define fir_module               mp_const_empty_tuple
 // Board info
 #define OMV_BOARD_ARCH                      "GIGA H7 8192 SDRAM"    // 33 chars max
 #define OMV_BOARD_TYPE                      "H7"
@@ -62,10 +69,10 @@
 #define OMV_HM0360_PLL1_CONFIG              (0x04)
 
 // FIR drivers configuration.
-#define OMV_FIR_MLX90621_ENABLE             (1)
-#define OMV_FIR_MLX90640_ENABLE             (1)
-#define OMV_FIR_MLX90641_ENABLE             (1)
-#define OMV_FIR_AMG8833_ENABLE              (1)
+#define OMV_FIR_MLX90621_ENABLE             (0)
+#define OMV_FIR_MLX90640_ENABLE             (0)
+#define OMV_FIR_MLX90641_ENABLE             (0)
+#define OMV_FIR_AMG8833_ENABLE              (0)
 
 // UMM heap block size
 #define OMV_UMM_BLOCK_SIZE                  256
